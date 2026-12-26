@@ -1,0 +1,67 @@
+**中文** · [English](config.en.md) · [日本語](config.ja.md) · [首页](../README.md)
+
+# 当前配置
+
+截至 2026-12-26。
+
+## 硬件
+
+Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，macOS 27。模型放在外置 SSD 上。
+
+## 架构
+
+```
+客户端 ──► 鉴权代理 ──► 推理引擎（只监听本机）
+           校验用户密钥      oMLX 0.8.9
+           换成内部密钥      主模型 + DFlash2 草稿
+```
+
+- 接口兼容 OpenAI API。用户密钥可以随时增删，不用重启引擎。
+- 代理有路径白名单，引擎的管理接口不对外。
+- 代理由 launchd 守护：进程退出会自动拉起；发现自己读不到密钥文件时会主动退出，再由 launchd 重启。主模型目前仍是手工启动。
+
+## 主模型
+
+| 参数 | 值 |
+|---|---|
+| 权重 | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
+| 大小 | 48.7 GB，其中 n-gram 表 17.9、语言模型 29.2、视觉 0.9、MTP 0.7 |
+| 草稿模型 | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)，加载时压成 4 bit |
+| 上下文 | 131,072 token |
+| 并发 | 最多 4 个请求 |
+| n-gram 表 | 放 SSD 按需读取（`qwen4_ple_ssd_offload`） |
+| 常驻 | 是，默认模型 |
+
+这是去除了安全对齐（abliterated）的版本，会回答原版拒绝的请求，不适合直接开放给不受信任的用户。
+
+做工具调用时要打开思考：关闭思考时它常常不调用工具，直接编造结果，见 [报告](../reports/2026-12-24-omlx-089-dflash2.md)。
+
+## 备用模型
+
+平时关闭，需要时再开，开之前先查内存。
+
+| 模型 | 引擎 | 额外内存 | 什么时候用 |
+|---|---|---|---|
+| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Strata 0.2.42 | 约 50 GB | 要更高的代码正确率 |
+| Muse Glimmer 1.5 30B NVFP4 | Splash 1.9.1 | 约 21 GB | 代码任务，内存不宽裕时 |
+| Qwen3.8-Flash-Next UD-Q4_K_XL | Strata（旧版） | wired 约 86 GB | 不能与主模型同开，仅保留 |
+
+## 内存账
+
+| 状态 | wired | 系统空闲内存 |
+|---|---|---|
+| 只开主模型 | 约 32–37 GB | 约 72–73% |
+| 主模型 + Muse Glimmer NVFP4 | 约 57 GB | 58–59% |
+| 主模型 + NemoChonk IQ3_S | 约 85 GB | 34% |
+
+## 版本沿革
+
+| 日期 | 变化 |
+|---|---|
+| 2026-10-11 | llama.cpp + Qwen3.8-Flash-Next IQ4_XS |
+| 2026-10-16 | 改用 Strata + UD-Q4_K_XL |
+| 2026-12-11 | 改用 llama.cpp + Qwen4 35B Q8_K_XL |
+| 2026-12-15 | 改用 oMLX 0.8.5 + Qwen4 35B oQ6e，开 MTP |
+| 2026-12-20 | n-gram 表移到 SSD |
+| 2026-12-24 | 升级到 oMLX 0.8.9，MTP 换成 DFlash2 |
+| 2026-12-26 | 鉴权代理交给 launchd 守护 |

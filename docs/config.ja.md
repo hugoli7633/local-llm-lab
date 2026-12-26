@@ -1,0 +1,67 @@
+[中文](config.md) · [English](config.en.md) · **日本語** · [ホーム](../README.ja.md)
+
+# 現在の構成
+
+2026-12-26 時点。
+
+## ハードウェア
+
+Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイドメモリ 128 GB、macOS 27。モデルは外付け SSD に置いています。
+
+## アーキテクチャ
+
+```
+クライアント ──► 認証プロキシ ──► 推論エンジン（ローカルのみ）
+                 ユーザーキーを検証    oMLX 0.8.9
+                 内部キーに差し替え    メインモデル + DFlash2 ドラフト
+```
+
+- API は OpenAI 互換です。ユーザーキーはエンジンを再起動せずにいつでも追加・削除できます。
+- プロキシにはパスの許可リストがあり、エンジンの管理 API は外部に公開しません。
+- プロキシは launchd が監視します。終了すれば自動で再起動し、キーファイルを読めないと検知した場合は自ら終了して再起動されます。メインモデルはまだ手動起動です。
+
+## メインモデル
+
+| パラメータ | 値 |
+|---|---|
+| 重み | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
+| サイズ | 48.7 GB（n-gram テーブル 17.9、言語モデル 29.2、視覚 0.9、MTP 0.7） |
+| ドラフトモデル | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)、読み込み時に 4 bit 化 |
+| コンテキスト | 131,072 トークン |
+| 同時処理 | 最大 4 リクエスト |
+| n-gram テーブル | SSD から必要時に読み込み（`qwen4_ple_ssd_offload`） |
+| 常駐 | あり、既定モデル |
+
+安全性アラインメントを除去した版（abliterated）です。元のモデルが拒否する要求にも答えるため、信頼できない利用者に直接公開するのには向きません。
+
+ツール呼び出しでは思考をオンにします。オフだとツールを呼ばずに結果を捏造することが多いためです（[レポート](../reports/2026-12-24-omlx-089-dflash2.ja.md)）。
+
+## 予備モデル
+
+普段は停止しています。起動前に空きメモリを確認します。
+
+| モデル | エンジン | 追加メモリ | 用途 |
+|---|---|---|---|
+| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Strata 0.2.42 | 約 50 GB | コードの正確さを優先するとき |
+| Muse Glimmer 1.5 30B NVFP4 | Splash 1.9.1 | 約 21 GB | メモリに余裕がないときのコード作業 |
+| Qwen3.8-Flash-Next UD-Q4_K_XL | Strata（旧版） | wired 約 86 GB | メインと同時起動は不可、保管のみ |
+
+## メモリの内訳
+
+| 状態 | wired | システム空きメモリ |
+|---|---|---|
+| メインモデルのみ | 約 32–37 GB | 約 72–73% |
+| メイン + Muse Glimmer NVFP4 | 約 57 GB | 58–59% |
+| メイン + NemoChonk IQ3_S | 約 85 GB | 34% |
+
+## 変更履歴
+
+| 日付 | 変更 |
+|---|---|
+| 2026-10-11 | llama.cpp + Qwen3.8-Flash-Next IQ4_XS |
+| 2026-10-16 | Strata + UD-Q4_K_XL に変更 |
+| 2026-12-11 | llama.cpp + Qwen4 35B Q8_K_XL に変更 |
+| 2026-12-15 | oMLX 0.8.5 + Qwen4 35B oQ6e（MTP オン）に変更 |
+| 2026-12-20 | n-gram テーブルを SSD に移動 |
+| 2026-12-24 | oMLX 0.8.9 に更新、MTP を DFlash2 に置き換え |
+| 2026-12-26 | 認証プロキシを launchd の管理下に移行 |
