@@ -1,0 +1,6 @@
+#!/bin/sh
+# 推送前强制检查；没有私有词表或有命中就拒绝推送
+set -e
+cd "$(git rev-parse --show-toplevel)"
+python3 -I tools/privacy_check.py
+python3 -I tools/check_i18n.py
