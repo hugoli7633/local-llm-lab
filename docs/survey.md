@@ -1,0 +1,39 @@
+**中文** · [English](survey.en.md) · [日本語](survey.ja.md) · [首页](../README.md)
+
+# 调研清单
+
+看过但**没有在本机实测**的模型和引擎。数字来自发布方或社区，不是本机数据；标「估算」的是按带宽和已有实测推算的。
+
+## 值得一试
+
+| 日期 | 模型 | 外部数据 | 判断 |
+|---|---|---|---|
+| 2026-12-26 | Strata 0.2.44 + NemoChonk-Nano 95B IQ3_S | M5 Max 采样 91–115.9 tok/s，60K 上下文 110.3；预填充约 1,615（发布说明） | 备用模型的引擎升级，适合并行安装后复测 |
+| 2026-12-26 | Swift-Qwen4-35B-A3B | 自报思考 token 少 21–54%；去审查 oQ6e 版 48.7 GB，M3 Max 84.9–93.3 tok/s | 能直接替换主模型权重；讨论区指出跑分优势主要来自给原版设了 token 上限 |
+
+## 再等等
+
+| 日期 | 模型 | 外部数据 | 判断 |
+|---|---|---|---|
+| 2026-12-24 | NemoChonk-Nano 95B Uncensored oQ4e Vision | 58.5 GB；M5 Ultra 131–154 tok/s | 备用模型的去审查加看图版本，没有 M5 Max 数据 |
+| 2026-12-23 | Splash 1.9.1 + Qwen4-35B-A3B | M5 Max 代码 299 tok/s，2K 预填充 5,947（发布说明） | 后来改用 oMLX 0.8.9 + DFlash2，同一引擎更省事 |
+| 2026-12-20 | Nemotron-Labs-Cascade-3-30B-A3B | M5 Max：oQ6e 128、oQ4e 140、4bit 184 tok/s；大小 16.6–24.4 GB | 省内存的备选，速度不超过主模型，无视觉 |
+
+## 放不下或太慢
+
+| 日期 | 模型 | 外部数据 | 判断 |
+|---|---|---|---|
+| 2026-12-26 | Hy4.1-flash 220B | Strata 0.2.43，M5 Max：IQ2_CH 平均 40.4 tok/s，预填充约 340；下载 126–135 GB | 要停主模型，速度也慢 |
+| 2026-12-23 | DeepSeek-V4.1-Flash-1214 GSQ-RCO | 公开的最小档 IQ1_S 为 103.84 GB，另需 Engram 110.6 GB 放 SSD；未公开的 1.25 bpw 档在 M5 Max 上 29–32 tok/s | 要停主模型，下载约 223 GB |
+| 2026-12-20 | INTELLECT-4 284B | MXFP8 296 GB | 超出内存 |
+
+## 不换
+
+| 日期 | 模型 | 外部数据 | 判断 |
+|---|---|---|---|
+| 2026-12-26 | Qwen4-35B-A3B abliterated GSQ-RCO IQ3_XXS | 29.2 GB；M4 Pro 代码 226 tok/s | 需要运行作者自编译的引擎，精度也低于现用版本 |
+| 2026-12-25 | Loyal-Puli-30B | 三值化 Muse，6.9 GB；M5 Max 45 tok/s，带草稿 66 | 代码和指令遵循掉分多 |
+| 2026-12-24 | Qwen4-35B-A3B OptiQ-4bit | 33.4 GB；HumanEval 93.9 | 没有 M5 Max 测速，精度低于现用版本 |
+| 2026-12-22 | Qwen4-35B-A3B Uncensored HauhauCS | Q6_K_P 54.6 GB，MLX oQ6e 71.8 GB；自报拒答 0/465 | 估算与现用主模型同速或更慢 |
+| 2026-12-21 | Muse-Glimmer-1.5-30B Uncensored | 讨论区多人反馈仍会拒答 | 不推荐 |
+| 2026-12-19 | Huihui-Qwen4-35B-A3B ZhStyle | Q4_K_M 39 GB；估算 llama.cpp 70–80 tok/s | 中文风格修正版，当时只有 GGUF |
