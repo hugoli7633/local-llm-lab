@@ -19,7 +19,7 @@ Client ──► Auth proxy ──► Inference engine (local only)
 
 - The API is OpenAI-compatible. User keys can be added or removed at any time without restarting the engine.
 - The proxy has a path allowlist, so the engine's admin endpoints are not exposed.
-- launchd supervises the proxy: it is restarted if it exits, and it exits by itself when it finds it cannot read the key file. The main model is still started by hand.
+- launchd supervises both the proxy and the main model and restarts them if they exit. The proxy also exits by itself, to be restarted, when it finds it cannot read the key file.
 
 ## Main model
 
@@ -65,4 +65,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-15 | Moved to oMLX 0.8.5 + Qwen4 35B oQ6e with MTP |
 | 2026-12-20 | Moved the n-gram table to SSD |
 | 2026-12-24 | Upgraded to oMLX 0.8.9 and replaced MTP with DFlash2 |
-| 2026-12-26 | Put the auth proxy under launchd |
+| 2026-12-26 | Put the auth proxy and the main model under launchd |
