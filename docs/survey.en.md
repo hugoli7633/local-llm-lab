@@ -8,6 +8,7 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-27 | Splash 1.9.2 + Qwen4-35B-A3B | UD-Q4_K_M + DFlash2 on a 32-core, 36 GB M5 Max: 328 tok/s on code, 7,500 on an 8K prefill, 7,219 on a 128K prefill (official performance docs) | Docs list MLX 6-bit weights, so the current weights could be retested; whether they load is unverified |
 | 2026-12-26 | Strata 0.2.44 + NemoChonk-Nano 95B IQ3_S | M5 Max sampled 91–115.9 tok/s, 110.3 at 60K context; prefill about 1,615 (release notes) | Engine upgrade for the standby model; suits a side-by-side retest |
 | 2026-12-26 | Swift-Qwen4-35B-A3B | Claims 21–54% fewer thinking tokens; uncensored oQ6e build is 48.7 GB, 84.9–93.3 tok/s on M3 Max | Drop-in replacement for the main weights; forum users say the score gain comes mostly from capping the baseline's tokens |
 
@@ -15,14 +16,15 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-27 | Tess-4.5-Qwen4-35B-A3B | Coding-agent fine-tune; claims 128/150 on BenchLocal against 123 for the base, with 30% fewer tokens; 110 tok/s on code with M4 Max | Not uncensored, and no MLX 6-bit build yet |
 | 2026-12-24 | NemoChonk-Nano 95B Uncensored oQ4e Vision | 58.5 GB; 131–154 tok/s on M5 Ultra | Uncensored standby alternative with vision; no M5 Max data |
-| 2026-12-23 | Splash 1.9.1 + Qwen4-35B-A3B | 299 tok/s on code and 5,947 on a 2K prefill with M5 Max (release notes) | Went with oMLX 0.8.9 + DFlash2 instead, which kept the same engine |
 | 2026-12-20 | Nemotron-Labs-Cascade-3-30B-A3B | M5 Max: oQ6e 128, oQ4e 140, 4bit 184 tok/s; 16.6–24.4 GB | A memory-saving alternative; no faster than the main model, no vision |
 
 ## Too large or too slow
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-27 | Agent-Venus-125BA6B | Claims first place in 17 of 20 capability tests; oQ4e is 109.8 GB, 201–215 tok/s on M5 Ultra | Requires stopping the main model; no M5 Max data |
 | 2026-12-26 | Hy4.1-flash 220B | Strata 0.2.43 on M5 Max: IQ2_CH averages 40.4 tok/s, prefill about 340; 126–135 GB download | Requires stopping the main model, and slow |
 | 2026-12-23 | DeepSeek-V4.1-Flash-1214 GSQ-RCO | Smallest public build, IQ1_S, is 103.84 GB plus a 110.6 GB Engram on SSD; the unreleased 1.25 bpw build runs at 29–32 tok/s on M5 Max | Requires stopping the main model and downloading about 223 GB |
 | 2026-12-20 | INTELLECT-4 284B | MXFP8, 296 GB | Exceeds memory |
