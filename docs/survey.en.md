@@ -8,7 +8,6 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
-| 2026-12-27 | Splash 1.9.2 + Qwen4-35B-A3B | UD-Q4_K_M + DFlash2 on a 32-core, 36 GB M5 Max: 328 tok/s on code, 7,500 on an 8K prefill, 7,219 on a 128K prefill (official performance docs) | Docs list MLX 6-bit weights, so the current weights could be retested; whether they load is unverified |
 | 2026-12-26 | Strata 0.2.44 + NemoChonk-Nano 95B IQ3_S | M5 Max sampled 91–115.9 tok/s, 110.3 at 60K context; prefill about 1,615 (release notes) | Engine upgrade for the standby model; suits a side-by-side retest |
 | 2026-12-26 | Swift-Qwen4-35B-A3B | Claims 21–54% fewer thinking tokens; uncensored oQ6e build is 48.7 GB, 84.9–93.3 tok/s on M3 Max | Drop-in replacement for the main weights; forum users say the score gain comes mostly from capping the baseline's tokens |
 
