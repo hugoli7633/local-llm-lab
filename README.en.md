@@ -11,10 +11,10 @@ Last updated: 2026-12-28
 | Item | In use |
 |---|---|
 | Main model | Huihui-Qwen4-35B-A3B-abliterated, oQ6e quantization (48.7 GB, MLX) |
-| Engine | oMLX 0.8.9 + DFlash2 draft model |
-| Generation speed | Code 225, JSON 212, math 227, short Chinese prose 115 tok/s |
-| Prefill | About 5,800–6,100 tok/s (31K-token input) |
-| Memory | About 32–37 GB wired |
+| Engine | Splash 1.9.2 + DFlash2 draft model |
+| Generation speed | Code 345, JSON 337, math 367, short Chinese prose 132 tok/s |
+| Prefill | About 9,100 tok/s (31K-token input) |
+| Memory | About 34–46 GB wired (grows with caches; 44 GB limit plus system use) |
 | Standby models | NemoChonk-Nano 95B (IQ3_S, Strata), Muse Glimmer 1.5 30B (NVFP4, Splash) |
 
 See [Current setup](docs/config.en.md).
@@ -31,9 +31,9 @@ See [Current setup](docs/config.en.md).
 
 | Date | Report | Conclusion |
 |---|---|---|
-| 2026-12-28 | [Main model on Splash 1.9.2](reports/2026-12-28-splash-192-qwen4.en.md) | 60% faster on code, not live yet |
+| 2026-12-28 | [Main model on Splash 1.9.2](reports/2026-12-28-splash-192-qwen4.en.md) | 60% faster on code, now live |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.en.md) | Runs alongside the main model; now a standby |
-| 2026-12-24 | [oMLX 0.8.9 + DFlash2](reports/2026-12-24-omlx-089-dflash2.en.md) | Code is 23% faster; now live |
+| 2026-12-24 | [oMLX 0.8.9 + DFlash2](reports/2026-12-24-omlx-089-dflash2.en.md) | Code is 23% faster; now the rollback option |
 | 2026-12-24 | [Small models for computer use](reports/2026-12-24-computer-use-models.en.md) | Chose Qwen3-VL-4B |
 | 2026-12-23 | [Muse Glimmer 1.5 NVFP4](reports/2026-12-23-muse-glimmer-nvfp4.en.md) | Faster than the INT4 build; kept as a standby |
 | 2026-12-22 | [NemoChonk-Nano 95B oQ4e](reports/2026-12-22-nemochonk-oq4e.en.md) | All coding tasks passed, at about half the main model's speed |

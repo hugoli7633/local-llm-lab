@@ -2,7 +2,7 @@
 
 # 当前配置
 
-截至 2026-12-26。
+截至 2026-12-28。
 
 ## 硬件
 
@@ -12,7 +12,7 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 
 ```
 客户端 ──► 鉴权代理 ──► 推理引擎（只监听本机）
-           校验用户密钥      oMLX 0.8.9
+           校验用户密钥      Splash 1.9.2
            换成内部密钥      主模型 + DFlash2 草稿
 ```
 
@@ -26,15 +26,22 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 |---|---|
 | 权重 | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | 大小 | 48.7 GB，其中 n-gram 表 17.9、语言模型 29.2、视觉 0.9、MTP 0.7 |
-| 草稿模型 | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)，加载时压成 4 bit |
+| 草稿模型 | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)，与 oMLX 时期相同 |
 | 上下文 | 131,072 token |
 | 并发 | 最多 4 个请求 |
-| n-gram 表 | 放 SSD 按需读取（`qwen4_ple_ssd_offload`） |
+| 内存上限 | 44 GB（`--max-memory`）；加载后 wired 只多约 32 GB，小于权重大小 |
+| SSD 提示词缓存 | 关 |
 | 常驻 | 是，默认模型 |
 
 这是去除了安全对齐（abliterated）的版本，会回答原版拒绝的请求，不适合直接开放给不受信任的用户。
 
 做工具调用时要打开思考：关闭思考时它常常不调用工具，直接编造结果，见 [报告](../reports/2026-12-24-omlx-089-dflash2.md)。
+
+### 换到 Splash 后的接口差别
+
+- `n>1`、`logprobs` 和 `top_p=0` 会被拒绝。
+- Splash 只接受本机的 Host 头，局域网访问会得到 403，所以代理转发时把 Host 改成本机地址。
+- oMLX 0.8.9 停用但保留，可以回退。
 
 ## 备用模型
 
@@ -50,9 +57,9 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 
 | 状态 | wired | 系统空闲内存 |
 |---|---|---|
-| 只开主模型 | 约 32–37 GB | 约 72–73% |
-| 主模型 + Muse Glimmer NVFP4 | 约 57 GB | 58–59% |
-| 主模型 + NemoChonk IQ3_S | 约 85 GB | 34% |
+| 只开主模型（Splash，刚启动到跑满缓存） | 约 34–46 GB | 刚启动时约 70% |
+| 主模型（oMLX 时期）+ Muse Glimmer NVFP4 | 约 57 GB | 58–59% |
+| 主模型（oMLX 时期）+ NemoChonk IQ3_S | 约 85 GB | 34% |
 
 ## 版本沿革
 
@@ -65,3 +72,4 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 | 2026-12-20 | n-gram 表移到 SSD |
 | 2026-12-24 | 升级到 oMLX 0.8.9，MTP 换成 DFlash2 |
 | 2026-12-26 | 鉴权代理和主模型交给 launchd 守护 |
+| 2026-12-28 | 引擎换成 Splash 1.9.2，权重和草稿不变 |

@@ -11,10 +11,10 @@
 | 项目 | 现用 |
 |---|---|
 | 主模型 | Huihui-Qwen4-35B-A3B-abliterated，oQ6e 量化（48.7 GB，MLX） |
-| 引擎 | oMLX 0.8.9 + DFlash2 草稿模型 |
-| 生成速度 | 代码 225、JSON 212、数学 227、中文短文 115 tok/s |
-| 预填充 | 约 5,800–6,100 tok/s（31K token 输入） |
-| 内存 | wired 约 32–37 GB |
+| 引擎 | Splash 1.9.2 + DFlash2 草稿模型 |
+| 生成速度 | 代码 345、JSON 337、数学 367、中文短文 132 tok/s |
+| 预填充 | 约 9,100 tok/s（31K token 输入） |
+| 内存 | wired 约 34–46 GB（随缓存增长，上限 44 GB 加系统占用） |
 | 备用模型 | NemoChonk-Nano 95B（IQ3_S，Strata）、Muse Glimmer 1.5 30B（NVFP4，Splash） |
 
 详见 [当前配置](docs/config.md)。
@@ -31,9 +31,9 @@
 
 | 日期 | 报告 | 一句话结论 |
 |---|---|---|
-| 2026-12-28 | [Splash 1.9.2 跑主模型](reports/2026-12-28-splash-192-qwen4.md) | 代码快 60%，尚未上线 |
+| 2026-12-28 | [Splash 1.9.2 跑主模型](reports/2026-12-28-splash-192-qwen4.md) | 代码快 60%，已上线 |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.md) | 能和主模型同开，成为备用 |
-| 2026-12-24 | [oMLX 0.8.9 + DFlash2](reports/2026-12-24-omlx-089-dflash2.md) | 代码快 23%，已上线 |
+| 2026-12-24 | [oMLX 0.8.9 + DFlash2](reports/2026-12-24-omlx-089-dflash2.md) | 代码快 23%，现为回退方案 |
 | 2026-12-24 | [电脑操控用的小模型](reports/2026-12-24-computer-use-models.md) | 选 Qwen3-VL-4B |
 | 2026-12-23 | [Muse Glimmer 1.5 NVFP4](reports/2026-12-23-muse-glimmer-nvfp4.md) | 比 INT4 版快，留作备用 |
 | 2026-12-22 | [NemoChonk-Nano 95B oQ4e](reports/2026-12-22-nemochonk-oq4e.md) | 代码题全对，速度约为主模型一半 |

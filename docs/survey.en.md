@@ -35,6 +35,7 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-28 | HKV (HorizonKV) 0.5.4 | Keeps long-context cache on SSD. Author's M5 Max data: Qwen4-35B 4bit prefill at 64K is 880.9 tok/s against 2,254.9 for stock; saves about 25 GB at 1M context | Works only with mlx-lm, one request at a time for Qwen4, and cannot attach to the current engine; estimate: saves at most about 3.2 GB within 128K |
 | 2026-12-26 | Qwen4-35B-A3B abliterated GSQ-RCO IQ3_XXS | 29.2 GB; 226 tok/s on code with M4 Pro | Needs the author's self-built engine, and precision is lower than the current build |
 | 2026-12-25 | Loyal-Puli-30B | Ternary Muse, 6.9 GB; 45 tok/s on M5 Max, 66 with a draft | Large drop in coding and instruction following |
 | 2026-12-24 | Qwen4-35B-A3B OptiQ-4bit | 33.4 GB; HumanEval 93.9 | No M5 Max speed data, and precision is lower than the current build |
