@@ -8,6 +8,7 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-28 | Agent-Venus-35BA3B MLX 6 位 | 48.7 GB；自报 OSWorld-Verified 83.1，原版 Qwen4-35B 61.2 | 适合电脑操控和代理任务，非去审查；没有测速，估算与主模型同速 |
 | 2026-12-26 | Strata 0.2.44 + NemoChonk-Nano 95B IQ3_S | M5 Max 采样 91–115.9 tok/s，60K 上下文 110.3；预填充约 1,615（发布说明） | 备用模型的引擎升级，适合并行安装后复测 |
 | 2026-12-26 | Swift-Qwen4-35B-A3B | 自报思考 token 少 21–54%；去审查 oQ6e 版 48.7 GB，M3 Max 84.9–93.3 tok/s | 能直接替换主模型权重；讨论区指出跑分优势主要来自给原版设了 token 上限 |
 
@@ -15,6 +16,8 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-28 | Hy4.1-flash GSQ-RCO | IQ2_S 54.1 GB，另需 Engram 126.7 GB 放 SSD；自报五项测试与原版接近 | Strata 0.2.44 还不支持这些文件，没有 Mac 测速 |
+| 2026-12-28 | oMLX 0.8.10.dev1 | M5 Max：Qwen4-35B 4 并发 226 → 279 tok/s，32K 预填充 5,297 → 5,519（发布说明） | 开发版，等正式版 |
 | 2026-12-27 | Tess-4.5-Qwen4-35B-A3B | 编程代理微调；自报 BenchLocal 128/150，原版 123，token 少 30%；M4 Max 代码 110 tok/s | 非去审查，还没有 MLX 6 位版本 |
 | 2026-12-24 | NemoChonk-Nano 95B Uncensored oQ4e Vision | 58.5 GB；M5 Ultra 131–154 tok/s | 备用模型的去审查加看图版本，没有 M5 Max 数据 |
 | 2026-12-20 | Nemotron-Labs-Cascade-3-30B-A3B | M5 Max：oQ6e 128、oQ4e 140、4bit 184 tok/s；大小 16.6–24.4 GB | 省内存的备选，速度不超过主模型，无视觉 |
