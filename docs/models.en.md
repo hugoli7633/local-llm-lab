@@ -13,6 +13,7 @@ Only models that actually ran on this machine. Speed is generation tok/s, with r
 | Same | oQ6e, oMLX 0.8.5 + MTP | 111–193 | 5,388–5,403 | Similar | 16/20 | Kept for rollback |
 | Same | Q8_K_XL, llama.cpp | 45–70 | 1,984–2,034 | 44 GB wired | Not tested | Deleted |
 | Qwen4 35B-A3B (official) | GSQ-RCO Q4_K_S, patched Strata 0.2.37 | 104–231 | 3,063–3,147 | About 33 GB extra | 8/10 | Deleted |
+| Qwen4-35B-A3B official | Unsloth UD-Q6_K_XL, Splash 1.9.2 + DFlash2 | 132–482 | 9,125–9,141 | about 30 GB more | 22/30 | Tested, not adopted |
 | NemoChonk-Nano 95B-A7B | GSQ-RCO IQ3_S, Strata 0.2.42 | 102–184 | 1,504–1,840 | About 50 GB extra | 10/10 | **Standby** |
 | Same | oQ4e, oMLX 0.8.8 | 72–112 | 3,323–3,419 | About 63 GB wired | 10/10 | Deleted |
 | Muse Glimmer 1.5 30B | NVFP4, Splash 1.9.1 | 45–225 | 1,136–1,352 | About 21 GB extra | 10/10 | **Standby** |
