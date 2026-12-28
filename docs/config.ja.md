@@ -2,7 +2,7 @@
 
 # 現在の構成
 
-2026-12-26 時点。
+2026-12-28 時点。
 
 ## ハードウェア
 
@@ -12,7 +12,7 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 
 ```
 クライアント ──► 認証プロキシ ──► 推論エンジン（ローカルのみ）
-                 ユーザーキーを検証    oMLX 0.8.9
+                 ユーザーキーを検証    Splash 1.9.2
                  内部キーに差し替え    メインモデル + DFlash2 ドラフト
 ```
 
@@ -26,15 +26,22 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 |---|---|
 | 重み | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | サイズ | 48.7 GB（n-gram テーブル 17.9、言語モデル 29.2、視覚 0.9、MTP 0.7） |
-| ドラフトモデル | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)、読み込み時に 4 bit 化 |
+| ドラフトモデル | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)、oMLX のときと同じ |
 | コンテキスト | 131,072 トークン |
 | 同時処理 | 最大 4 リクエスト |
-| n-gram テーブル | SSD から必要時に読み込み（`qwen4_ple_ssd_offload`） |
+| メモリ上限 | 44 GB（`--max-memory`）。読み込み後の wired の増加は約 32 GB で、重みのサイズより小さい |
+| SSD プロンプトキャッシュ | オフ |
 | 常駐 | あり、既定モデル |
 
 安全性アラインメントを除去した版（abliterated）です。元のモデルが拒否する要求にも答えるため、信頼できない利用者に直接公開するのには向きません。
 
 ツール呼び出しでは思考をオンにします。オフだとツールを呼ばずに結果を捏造することが多いためです（[レポート](../reports/2026-12-24-omlx-089-dflash2.ja.md)）。
+
+### Splash 移行後の API の違い
+
+- `n>1`、`logprobs`、`top_p=0` は拒否されます。
+- Splash はローカルの Host ヘッダーしか受け付けず、LAN からは 403 になるため、プロキシが Host をローカルアドレスに書き換えます。
+- oMLX 0.8.9 は停止していますが、切り戻し用に残しています。
 
 ## 予備モデル
 
@@ -50,9 +57,9 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 
 | 状態 | wired | システム空きメモリ |
 |---|---|---|
-| メインモデルのみ | 約 32–37 GB | 約 72–73% |
-| メイン + Muse Glimmer NVFP4 | 約 57 GB | 58–59% |
-| メイン + NemoChonk IQ3_S | 約 85 GB | 34% |
+| メインモデルのみ（Splash、起動直後からキャッシュ満杯まで） | 約 34–46 GB | 起動直後で約 70% |
+| メイン（oMLX 時）+ Muse Glimmer NVFP4 | 約 57 GB | 58–59% |
+| メイン（oMLX 時）+ NemoChonk IQ3_S | 約 85 GB | 34% |
 
 ## 変更履歴
 
@@ -65,3 +72,4 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 | 2026-12-20 | n-gram テーブルを SSD に移動 |
 | 2026-12-24 | oMLX 0.8.9 に更新、MTP を DFlash2 に置き換え |
 | 2026-12-26 | 認証プロキシとメインモデルを launchd の管理下に移行 |
+| 2026-12-28 | エンジンを Splash 1.9.2 に変更、重みとドラフトは同じ |

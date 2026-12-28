@@ -2,7 +2,7 @@
 
 # Current setup
 
-As of 2026-12-26.
+As of 2026-12-28.
 
 ## Hardware
 
@@ -12,7 +12,7 @@ Mac Studio, Apple M5 Max (18-core CPU, 40-core GPU), 128 GB unified memory, macO
 
 ```
 Client ──► Auth proxy ──► Inference engine (local only)
-           checks user key     oMLX 0.8.9
+           checks user key     Splash 1.9.2
            swaps in            main model +
            internal key        DFlash2 draft
 ```
@@ -27,15 +27,22 @@ Client ──► Auth proxy ──► Inference engine (local only)
 |---|---|
 | Weights | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | Size | 48.7 GB: n-gram table 17.9, language model 29.2, vision 0.9, MTP 0.7 |
-| Draft model | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2), quantized to 4 bit on load |
+| Draft model | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2), same as with oMLX |
 | Context | 131,072 tokens |
 | Concurrency | Up to 4 requests |
-| n-gram table | Read from SSD on demand (`qwen4_ple_ssd_offload`) |
+| Memory limit | 44 GB (`--max-memory`); wired memory rises only about 32 GB on load, less than the weight size |
+| SSD prompt cache | Off |
 | Pinned in memory | Yes, and the default model |
 
 This build has its safety alignment removed (abliterated). It answers requests the original refuses, so it should not be opened directly to untrusted users.
 
 Turn thinking on for tool calling. With thinking off, the model often skips the tool and makes up a result; see the [report](../reports/2026-12-24-omlx-089-dflash2.en.md).
+
+### API differences after moving to Splash
+
+- `n>1`, `logprobs` and `top_p=0` are rejected.
+- Splash accepts only local Host headers and returned 403 to LAN clients, so the proxy rewrites Host to the local address.
+- oMLX 0.8.9 is stopped but kept for rollback.
 
 ## Standby models
 
@@ -51,9 +58,9 @@ Normally off. Check free memory before starting one.
 
 | State | Wired | Free system memory |
 |---|---|---|
-| Main model only | About 32–37 GB | About 72–73% |
-| Main model + Muse Glimmer NVFP4 | About 57 GB | 58–59% |
-| Main model + NemoChonk IQ3_S | About 85 GB | 34% |
+| Main model only (Splash, from fresh start to full caches) | About 34–46 GB | About 70% after a fresh start |
+| Main model (on oMLX) + Muse Glimmer NVFP4 | About 57 GB | 58–59% |
+| Main model (on oMLX) + NemoChonk IQ3_S | About 85 GB | 34% |
 
 ## History
 
@@ -66,3 +73,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-20 | Moved the n-gram table to SSD |
 | 2026-12-24 | Upgraded to oMLX 0.8.9 and replaced MTP with DFlash2 |
 | 2026-12-26 | Put the auth proxy and the main model under launchd |
+| 2026-12-28 | Changed the engine to Splash 1.9.2; same weights and draft |

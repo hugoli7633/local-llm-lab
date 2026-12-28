@@ -35,6 +35,7 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-28 | HKV（HorizonKV）0.5.4 | 把长上下文缓存放 SSD。作者的 M5 Max 数据：Qwen4-35B 4bit 在 64K 预填充 880.9 tok/s，原版 2,254.9；1M 上下文省约 25 GB | 只接 mlx-lm，Qwen4 只支持单请求，不能接现用引擎；128K 以内估算最多省约 3.2 GB |
 | 2026-12-26 | Qwen4-35B-A3B abliterated GSQ-RCO IQ3_XXS | 29.2 GB；M4 Pro 代码 226 tok/s | 需要运行作者自编译的引擎，精度也低于现用版本 |
 | 2026-12-25 | Loyal-Puli-30B | 三值化 Muse，6.9 GB；M5 Max 45 tok/s，带草稿 66 | 代码和指令遵循掉分多 |
 | 2026-12-24 | Qwen4-35B-A3B OptiQ-4bit | 33.4 GB；HumanEval 93.9 | 没有 M5 Max 测速，精度低于现用版本 |
