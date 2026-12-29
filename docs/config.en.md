@@ -2,7 +2,7 @@
 
 # Current setup
 
-As of 2026-12-28.
+As of 2026-12-29.
 
 ## Hardware
 
@@ -31,7 +31,7 @@ Client ──► Auth proxy ──► Inference engine (local only)
 | Context | 131,072 tokens |
 | Concurrency | Up to 4 requests |
 | Memory limit | 44 GB (`--max-memory`); wired memory rises only about 32 GB on load, less than the weight size |
-| SSD prompt cache | On, external SSD, up to 32 GB, at most 100 GB written per day, kept across restarts |
+| SSD prompt cache | On, on the internal disk encrypted with FileVault, up to 32 GB, at most 100 GB written per day, kept across restarts |
 | Pinned in memory | Yes, and the default model |
 
 This build has its safety alignment removed (abliterated). It answers requests the original refuses, so it should not be opened directly to untrusted users.
@@ -74,3 +74,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-24 | Upgraded to oMLX 0.8.9 and replaced MTP with DFlash2 |
 | 2026-12-26 | Put the auth proxy and the main model under launchd |
 | 2026-12-28 | Changed the engine to Splash 1.9.2; same weights and draft; turned on the SSD prompt cache |
+| 2026-12-29 | Moved the SSD prompt cache from the unencrypted external disk to the encrypted internal disk, and removed the old caches from the external disk (about 102 GB) |
