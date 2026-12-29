@@ -31,6 +31,7 @@
 
 | 日期 | 报告 | 一句话结论 |
 |---|---|---|
+| 2026-12-29 | [Splash 1.9.3：主模型和 NemoChonk](reports/2026-12-29-splash-193.md) | NemoChonk 明显更快，适合切换；主模型速度不变，不升级 |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.md) | 与主模型速度相同，会拒答，不替换 |
 | 2026-12-28 | [Splash 1.9.2 跑主模型](reports/2026-12-28-splash-192-qwen4.md) | 代码快 60%，已上线 |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.md) | 能和主模型同开，成为备用 |

@@ -13,6 +13,7 @@ These raise no error, and speed tests alone do not reveal them.
 | mlx-vlm prefill chunk too small | Coordinates are off for images above 2,048 tokens | Add `--prefill-step-size 16384` |
 | oMLX 0.8.6rc2 with MTP | Wrong output with 3 or more concurrent requests | Skip that version |
 | Tool calling on the main model with thinking off | Skips the tool and makes up a result | Turn thinking on |
+| Treating repeats of one prompt as independent samples | After a cache hit, samples from one server are not independent, and the tool-call rate drifts with the cache | Send a different `cache_salt` with each request, or pool several restarts |
 
 Every engine change is therefore tested for long-text lookup, concurrent output and tool calls, not just speed.
 
