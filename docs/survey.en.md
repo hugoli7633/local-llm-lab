@@ -8,6 +8,7 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-29 | Splash 1.9.3 + NemoChonk-Nano 95B GSQ-RCO | Community M5 Max 64 GB test of IQ3_XXS: 269 tok/s on code, 32K prefill 5,055; the SSD cache is now encrypted (release notes) | Could benefit both the main and standby models; suits a side-by-side test. Whether the local IQ3_S file loads is unverified |
 | 2026-12-28 | Agent-Venus-35BA3B MLX 6-bit | 48.7 GB; claims 83.1 on OSWorld-Verified against 61.2 for the base Qwen4-35B | Suits computer use and agent work, not uncensored; no speed data, estimate: same speed as the main model |
 | 2026-12-26 | Strata 0.2.44 + NemoChonk-Nano 95B IQ3_S | M5 Max sampled 91–115.9 tok/s, 110.3 at 60K context; prefill about 1,615 (release notes) | Engine upgrade for the standby model; suits a side-by-side retest |
 | 2026-12-26 | Swift-Qwen4-35B-A3B | Claims 21–54% fewer thinking tokens; uncensored oQ6e build is 48.7 GB, 84.9–93.3 tok/s on M3 Max | Drop-in replacement for the main weights; forum users say the score gain comes mostly from capping the baseline's tokens |
