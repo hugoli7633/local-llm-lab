@@ -15,6 +15,7 @@
 | Qwen4 35B-A3B（官方） | GSQ-RCO Q4_K_S，Strata 0.2.37 加补丁 | 104–231 | 3,063–3,147 | 多约 33 GB | 8/10 | 已删除 |
 | Qwen4-35B-A3B 官方版 | Unsloth UD-Q6_K_XL，Splash 1.9.2 + DFlash2 | 132–482 | 9,125–9,141 | 多约 30 GB | 22/30 | 已测，不替换 |
 | NemoChonk-Nano 95B-A7B | GSQ-RCO IQ3_S，Strata 0.2.42 | 102–184 | 1,504–1,840 | 多约 50 GB | 10/10 | **备用** |
+| 同上 | GSQ-RCO IQ3_S，Splash 1.9.3 + DFlash2 | 133–491 | 5,027–5,132 | 多约 44 GB | 28/30 | 已测，建议替换 Strata |
 | 同上 | oQ4e，oMLX 0.8.8 | 72–112 | 3,323–3,419 | wired 约 63 GB | 10/10 | 已删除 |
 | Muse Glimmer 1.5 30B | NVFP4，Splash 1.9.1 | 45–225 | 1,136–1,352 | 多约 21 GB | 10/10 | **备用** |
 | 同上 | QAD-INT4，oMLX 0.8.5 + DFlash | 34–130 | 989 | 约 18–19.5 GB | 8/8 | 已删除 |

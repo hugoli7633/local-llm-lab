@@ -15,6 +15,7 @@
 | Qwen4 35B-A3B（公式） | GSQ-RCO Q4_K_S、パッチ済み Strata 0.2.37 | 104–231 | 3,063–3,147 | 約 33 GB 増 | 8/10 | 削除済み |
 | Qwen4-35B-A3B 公式版 | Unsloth UD-Q6_K_XL、Splash 1.9.2 + DFlash2 | 132–482 | 9,125–9,141 | 約 30 GB 増 | 22/30 | 測定済み、不採用 |
 | NemoChonk-Nano 95B-A7B | GSQ-RCO IQ3_S、Strata 0.2.42 | 102–184 | 1,504–1,840 | 約 50 GB 増 | 10/10 | **予備** |
+| 同上 | GSQ-RCO IQ3_S、Splash 1.9.3 + DFlash2 | 133–491 | 5,027–5,132 | 約 44 GB 増 | 28/30 | 測定済み、Strata からの移行を推奨 |
 | 同上 | oQ4e、oMLX 0.8.8 | 72–112 | 3,323–3,419 | wired 約 63 GB | 10/10 | 削除済み |
 | Muse Glimmer 1.5 30B | NVFP4、Splash 1.9.1 | 45–225 | 1,136–1,352 | 約 21 GB 増 | 10/10 | **予備** |
 | 同上 | QAD-INT4、oMLX 0.8.5 + DFlash | 34–130 | 989 | 約 18–19.5 GB | 8/8 | 削除済み |

@@ -31,6 +31,7 @@ Apple M5 Max（ユニファイドメモリ 128 GB）一台でローカル LLM �
 
 | 日付 | レポート | 結論 |
 |---|---|---|
+| 2026-12-29 | [Splash 1.9.3：メインモデルと NemoChonk](reports/2026-12-29-splash-193.ja.md) | NemoChonk は大幅に高速で移行向き、メインモデルは速度が変わらず据え置き |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.ja.md) | 速度はメインと同等、一部を拒否、不採用 |
 | 2026-12-28 | [Splash 1.9.2 でメインモデルを動かす](reports/2026-12-28-splash-192-qwen4.ja.md) | コードが 60% 高速、本番採用 |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.ja.md) | メインモデルと同時に動かせるため予備に採用 |
