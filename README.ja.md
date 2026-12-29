@@ -11,11 +11,11 @@ Apple M5 Max（ユニファイドメモリ 128 GB）一台でローカル LLM �
 | 項目 | 使用中 |
 |---|---|
 | メインモデル | Huihui-Qwen4-35B-A3B-abliterated、oQ6e 量子化（48.7 GB、MLX） |
-| エンジン | Splash 1.9.2 + DFlash2 ドラフトモデル |
-| 生成速度 | コード 345、JSON 337、数学 367、中国語の短文 132 tok/s |
-| プリフィル | 約 9,100 tok/s（31K トークン入力） |
+| エンジン | Splash 1.9.3 + DFlash2 ドラフトモデル |
+| 生成速度 | コード 325、JSON 314、数学 364、中国語の短文 129 tok/s |
+| プリフィル | 約 7,640 tok/s（31K トークン入力） |
 | メモリ | wired 約 34–46 GB（キャッシュで増加、上限 44 GB とシステム使用分） |
-| 予備モデル | NemoChonk-Nano 95B（IQ3_S、Strata）、Muse Glimmer 1.5 30B（NVFP4、Splash） |
+| 予備モデル | NemoChonk-Nano 95B（IQ3_S、Splash）、Muse Glimmer 1.5 30B（NVFP4、Splash） |
 
 詳細は[現在の構成](docs/config.ja.md)を参照してください。
 
@@ -31,7 +31,7 @@ Apple M5 Max（ユニファイドメモリ 128 GB）一台でローカル LLM �
 
 | 日付 | レポート | 結論 |
 |---|---|---|
-| 2026-12-29 | [Splash 1.9.3：メインモデルと NemoChonk](reports/2026-12-29-splash-193.ja.md) | NemoChonk は大幅に高速で移行向き、メインモデルは速度が変わらず据え置き |
+| 2026-12-29 | [Splash 1.9.3：メインモデルと NemoChonk](reports/2026-12-29-splash-193.ja.md) | NemoChonk は大幅に高速、メインモデルの速度は同じ。どちらも移行済み |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.ja.md) | 速度はメインと同等、一部を拒否、不採用 |
 | 2026-12-28 | [Splash 1.9.2 でメインモデルを動かす](reports/2026-12-28-splash-192-qwen4.ja.md) | コードが 60% 高速、本番採用 |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.ja.md) | メインモデルと同時に動かせるため予備に採用 |

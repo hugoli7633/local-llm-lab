@@ -12,7 +12,7 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 
 ```
 クライアント ──► 認証プロキシ ──► 推論エンジン（ローカルのみ）
-                 ユーザーキーを検証    Splash 1.9.2
+                 ユーザーキーを検証    Splash 1.9.3
                  内部キーに差し替え    メインモデル + DFlash2 ドラフト
 ```
 
@@ -49,7 +49,7 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 
 | モデル | エンジン | 追加メモリ | 用途 |
 |---|---|---|---|
-| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Strata 0.2.42 | 約 50 GB | コードの正確さを優先するとき |
+| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Splash 1.9.3 | 約 44 GB | コードの正確さを優先するとき |
 | Muse Glimmer 1.5 30B NVFP4 | Splash 1.9.1 | 約 21 GB | メモリに余裕がないときのコード作業 |
 | Qwen3.8-Flash-Next UD-Q4_K_XL | Strata（旧版） | wired 約 86 GB | メインと同時起動は不可、保管のみ |
 
@@ -74,3 +74,4 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 | 2026-12-26 | 認証プロキシとメインモデルを launchd の管理下に移行 |
 | 2026-12-28 | エンジンを Splash 1.9.2 に変更、重みとドラフトは同じ。SSD プロンプトキャッシュを有効化 |
 | 2026-12-29 | SSD プロンプトキャッシュを暗号化なしの外付けディスクから暗号化済みの内蔵ディスクへ移し、外付けディスクの古いキャッシュ（約 102 GB）を削除 |
+| 2026-12-29 | メインモデルのエンジンを Splash 1.9.3 に更新し `--activations bf16` を有効化（プリフィルは約 15% 遅い）。予備の NemoChonk は Strata から Splash 1.9.3 へ移行。旧版はどちらも保持 |

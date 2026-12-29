@@ -11,11 +11,11 @@ Last updated: 2026-12-29
 | Item | In use |
 |---|---|
 | Main model | Huihui-Qwen4-35B-A3B-abliterated, oQ6e quantization (48.7 GB, MLX) |
-| Engine | Splash 1.9.2 + DFlash2 draft model |
-| Generation speed | Code 345, JSON 337, math 367, short Chinese prose 132 tok/s |
-| Prefill | About 9,100 tok/s (31K-token input) |
+| Engine | Splash 1.9.3 + DFlash2 draft model |
+| Generation speed | Code 325, JSON 314, math 364, short Chinese prose 129 tok/s |
+| Prefill | About 7,640 tok/s (31K-token input) |
 | Memory | About 34–46 GB wired (grows with caches; 44 GB limit plus system use) |
-| Standby models | NemoChonk-Nano 95B (IQ3_S, Strata), Muse Glimmer 1.5 30B (NVFP4, Splash) |
+| Standby models | NemoChonk-Nano 95B (IQ3_S, Splash), Muse Glimmer 1.5 30B (NVFP4, Splash) |
 
 See [Current setup](docs/config.en.md).
 
@@ -31,7 +31,7 @@ See [Current setup](docs/config.en.md).
 
 | Date | Report | Conclusion |
 |---|---|---|
-| 2026-12-29 | [Splash 1.9.3: main model and NemoChonk](reports/2026-12-29-splash-193.en.md) | NemoChonk is much faster and worth switching; the main model gains no speed and stays |
+| 2026-12-29 | [Splash 1.9.3: main model and NemoChonk](reports/2026-12-29-splash-193.en.md) | NemoChonk is much faster, the main model's speed is unchanged; both now use it |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.en.md) | Same speed as the main model, refuses some requests, not adopted |
 | 2026-12-28 | [Main model on Splash 1.9.2](reports/2026-12-28-splash-192-qwen4.en.md) | 60% faster on code, now live |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.en.md) | Runs alongside the main model; now a standby |
