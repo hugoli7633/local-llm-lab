@@ -12,8 +12,8 @@ Last updated: 2026-12-29
 |---|---|
 | Main model | Huihui-Qwen4-35B-A3B-abliterated, oQ6e quantization (48.7 GB, MLX) |
 | Engine | Splash 1.9.3 + DFlash2 draft model |
-| Generation speed | Code 325, JSON 314, math 364, short Chinese prose 129 tok/s |
-| Prefill | About 7,640 tok/s (31K-token input) |
+| Generation speed | Code 325, JSON 317, math 363, short Chinese prose 129 tok/s |
+| Prefill | About 8,930 tok/s (31K-token input) |
 | Memory | About 34–46 GB wired (grows with caches; 44 GB limit plus system use) |
 | Standby models | NemoChonk-Nano 95B (IQ3_S, Splash), Muse Glimmer 1.5 30B (NVFP4, Splash) |
 

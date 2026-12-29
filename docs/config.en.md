@@ -75,4 +75,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-26 | Put the auth proxy and the main model under launchd |
 | 2026-12-28 | Changed the engine to Splash 1.9.2; same weights and draft; turned on the SSD prompt cache |
 | 2026-12-29 | Moved the SSD prompt cache from the unencrypted external disk to the encrypted internal disk, and removed the old caches from the external disk (about 102 GB) |
-| 2026-12-29 | Upgraded the main model's engine to Splash 1.9.3 with `--activations bf16` (prefill about 15% slower); moved the standby NemoChonk from Strata to Splash 1.9.3. Both old versions are kept |
+| 2026-12-29 | Upgraded the main model's engine to Splash 1.9.3; same weights and draft; `--activations bf16` was on briefly and reverted the same day, as prefill was about 15% slower with no measured benefit; moved the standby NemoChonk from Strata to Splash 1.9.3. Both old versions are kept |

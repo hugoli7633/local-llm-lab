@@ -12,8 +12,8 @@ Apple M5 Max（ユニファイドメモリ 128 GB）一台でローカル LLM �
 |---|---|
 | メインモデル | Huihui-Qwen4-35B-A3B-abliterated、oQ6e 量子化（48.7 GB、MLX） |
 | エンジン | Splash 1.9.3 + DFlash2 ドラフトモデル |
-| 生成速度 | コード 325、JSON 314、数学 364、中国語の短文 129 tok/s |
-| プリフィル | 約 7,640 tok/s（31K トークン入力） |
+| 生成速度 | コード 325、JSON 317、数学 363、中国語の短文 129 tok/s |
+| プリフィル | 約 8,930 tok/s（31K トークン入力） |
 | メモリ | wired 約 34–46 GB（キャッシュで増加、上限 44 GB とシステム使用分） |
 | 予備モデル | NemoChonk-Nano 95B（IQ3_S、Splash）、Muse Glimmer 1.5 30B（NVFP4、Splash） |
 

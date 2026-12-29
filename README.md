@@ -12,8 +12,8 @@
 |---|---|
 | 主模型 | Huihui-Qwen4-35B-A3B-abliterated，oQ6e 量化（48.7 GB，MLX） |
 | 引擎 | Splash 1.9.3 + DFlash2 草稿模型 |
-| 生成速度 | 代码 325、JSON 314、数学 364、中文短文 129 tok/s |
-| 预填充 | 约 7,640 tok/s（31K token 输入） |
+| 生成速度 | 代码 325、JSON 317、数学 363、中文短文 129 tok/s |
+| 预填充 | 约 8,930 tok/s（31K token 输入） |
 | 内存 | wired 约 34–46 GB（随缓存增长，上限 44 GB 加系统占用） |
 | 备用模型 | NemoChonk-Nano 95B（IQ3_S，Splash）、Muse Glimmer 1.5 30B（NVFP4，Splash） |
 
