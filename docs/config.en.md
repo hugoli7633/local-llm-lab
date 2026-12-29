@@ -12,7 +12,7 @@ Mac Studio, Apple M5 Max (18-core CPU, 40-core GPU), 128 GB unified memory, macO
 
 ```
 Client ──► Auth proxy ──► Inference engine (local only)
-           checks user key     Splash 1.9.2
+           checks user key     Splash 1.9.3
            swaps in            main model +
            internal key        DFlash2 draft
 ```
@@ -50,7 +50,7 @@ Normally off. Check free memory before starting one.
 
 | Model | Engine | Extra memory | When to use |
 |---|---|---|---|
-| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Strata 0.2.42 | About 50 GB | When code correctness matters more |
+| NemoChonk-Nano 95B GSQ-RCO IQ3_S | Splash 1.9.3 | About 44 GB | When code correctness matters more |
 | Muse Glimmer 1.5 30B NVFP4 | Splash 1.9.1 | About 21 GB | Coding when memory is tighter |
 | Qwen3.8-Flash-Next UD-Q4_K_XL | Strata (older build) | About 86 GB wired | Cannot run with the main model; kept only |
 
@@ -75,3 +75,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-26 | Put the auth proxy and the main model under launchd |
 | 2026-12-28 | Changed the engine to Splash 1.9.2; same weights and draft; turned on the SSD prompt cache |
 | 2026-12-29 | Moved the SSD prompt cache from the unencrypted external disk to the encrypted internal disk, and removed the old caches from the external disk (about 102 GB) |
+| 2026-12-29 | Upgraded the main model's engine to Splash 1.9.3 with `--activations bf16` (prefill about 15% slower); moved the standby NemoChonk from Strata to Splash 1.9.3. Both old versions are kept |

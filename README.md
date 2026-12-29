@@ -11,11 +11,11 @@
 | 项目 | 现用 |
 |---|---|
 | 主模型 | Huihui-Qwen4-35B-A3B-abliterated，oQ6e 量化（48.7 GB，MLX） |
-| 引擎 | Splash 1.9.2 + DFlash2 草稿模型 |
-| 生成速度 | 代码 345、JSON 337、数学 367、中文短文 132 tok/s |
-| 预填充 | 约 9,100 tok/s（31K token 输入） |
+| 引擎 | Splash 1.9.3 + DFlash2 草稿模型 |
+| 生成速度 | 代码 325、JSON 314、数学 364、中文短文 129 tok/s |
+| 预填充 | 约 7,640 tok/s（31K token 输入） |
 | 内存 | wired 约 34–46 GB（随缓存增长，上限 44 GB 加系统占用） |
-| 备用模型 | NemoChonk-Nano 95B（IQ3_S，Strata）、Muse Glimmer 1.5 30B（NVFP4，Splash） |
+| 备用模型 | NemoChonk-Nano 95B（IQ3_S，Splash）、Muse Glimmer 1.5 30B（NVFP4，Splash） |
 
 详见 [当前配置](docs/config.md)。
 
@@ -31,7 +31,7 @@
 
 | 日期 | 报告 | 一句话结论 |
 |---|---|---|
-| 2026-12-29 | [Splash 1.9.3：主模型和 NemoChonk](reports/2026-12-29-splash-193.md) | NemoChonk 明显更快，适合切换；主模型速度不变，不升级 |
+| 2026-12-29 | [Splash 1.9.3：主模型和 NemoChonk](reports/2026-12-29-splash-193.md) | NemoChonk 明显更快，主模型速度不变；都已换用 |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.md) | 与主模型速度相同，会拒答，不替换 |
 | 2026-12-28 | [Splash 1.9.2 跑主模型](reports/2026-12-28-splash-192-qwen4.md) | 代码快 60%，已上线 |
 | 2026-12-25 | [NemoChonk-Nano 95B IQ3_S](reports/2026-12-25-nemochonk-iq3s-strata.md) | 能和主模型同开，成为备用 |
