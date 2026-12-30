@@ -4,7 +4,7 @@
 
 Technical notes on deploying and testing large language models on one Apple M5 Max with 128 GB of unified memory: the current setup, every model tried, what was measured, and what went wrong. Updated after each test or investigation.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Current setup
 
