@@ -8,6 +8,7 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-31 | Qwen4-35B-A3B 的新 DFlash2 草稿：dari-ai Agent 版、KyokoTanaami Universal 版 | 各 0.79 GB，配置与现用草稿相同。Agent 版自报每轮接受 token 数：代理 5.58（原版 3.41），工具调用 5.25（3.20），代码 4.44（4.39）；M5 Pro 代理循环每 token 9.4 ms，原版 10.6 ms。Universal 版自报再高约 10–12% | 只换草稿，不换主模型权重；没有 M5 Max 数据，也没有在去审查权重上验证 |
 | 2026-12-30 | FlashCUA-Qwen3.5-4B MLX 4 位 | 3.2 GB；M5 Max 自报每步约 320 ms，按钮定位 24/24，桌面操作 21/24（微调前 9/24），网页实测 5/7 | 电脑操控专用小模型，看截图直接输出点击；动作格式是自有的，需要适配 |
 | 2026-12-30 | NemoChonk-Nano 95B Unbound GSQ-RCO | IQ3_XXS 37.0 GB、IQ3_S 40.0 GB；自报 XSTest 拒答 2/50；IQ3_XXS 在 Splash 1.9.3 上 M4 Max 92、M3 Max 85 tok/s（约 12K 输入） | 备用模型的去审查替代，引擎不用换；没有 M5 Max 数据 |
 | 2026-12-28 | Agent-Venus-35BA3B MLX 6 位 | 48.7 GB；自报 OSWorld-Verified 83.1，原版 Qwen4-35B 61.2 | 适合电脑操控和代理任务，非去审查；没有测速，估算与主模型同速 |
@@ -17,8 +18,9 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-31 | oMLX 0.8.10.dev2 | M5 Max，Qwen4-35B oQ4e：4K 上下文生成 168 → 186 tok/s，1M 上下文 85 → 111，1M 预填充 3,238 → 3,987（发布说明） | 开发版，等正式版 |
+| 2026-12-31 | LLaDA3.0-Air-Preview | 124B-A5.5B，支持看图，自带块扩散草稿；自报 Terminal-Bench 2.1 73.03 | 只有原权重和 SGLang 支持，等量化和 Mac 引擎 |
 | 2026-12-30 | MiniCPM-o 5.5 | 35B-A3B，能同时看、听、说并调用工具；Q4_K_M 21.2 GB，Q8_0 36.9 GB | 2026-12-28 发布，要用专门的 llama.cpp-omni，没有 Mac 测速 |
-| 2026-12-28 | oMLX 0.8.10.dev1 | M5 Max：Qwen4-35B 4 并发 226 → 279 tok/s，32K 预填充 5,297 → 5,519（发布说明） | 开发版，等正式版 |
 | 2026-12-27 | Tess-4.5-Qwen4-35B-A3B | 编程代理微调；自报 BenchLocal 128/150，原版 123，token 少 30%；M4 Max 代码 110 tok/s | 非去审查，还没有 MLX 6 位版本 |
 | 2026-12-24 | NemoChonk-Nano 95B Uncensored oQ4e Vision | 58.5 GB；M5 Ultra 131–154 tok/s | 备用模型的去审查加看图版本，没有 M5 Max 数据 |
 | 2026-12-20 | Nemotron-Labs-Cascade-3-30B-A3B | M5 Max：oQ6e 128、oQ4e 140、4bit 184 tok/s；大小 16.6–24.4 GB | 省内存的备选，速度不超过主模型，无视觉 |
@@ -37,6 +39,7 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
+| 2026-12-31 | Qwen4-35B-A3B Uncensored Lockstep MLX 8 位 | 61.7 GB；M5 Max 用 oMLX 自报代码 175.4、聊天 145 tok/s；思考 token 少约 35% | 比现用版本大 13 GB，自报速度也更低 |
 | 2026-12-30 | Strata 0.2.45 + NemoChonk-Nano 95B | M5 Max：IQ2_S 8K 预填充 1,829、生成 136 tok/s（发布说明）；新增 Mac 看图 | 本机用 Splash 1.9.3 跑更大的 IQ3_S，代码 163–166 tok/s、预填充 5,132，不必换回 |
 | 2026-12-30 | Unsloth Dynamic v3.5 Qwen4-35B-A3B UD-Q4_K_XL | 36.6 GB；自报思考少 10–20%；M5 Max 64 GB 用 Splash 1.9.3 代码 387 tok/s，32K 预填充 9,526 | 比主模型略快，但精度较低，也不是去审查版；6 位的 UD-Q6_K_XL 没有更新 |
 | 2026-12-28 | HKV（HorizonKV）0.5.4 | 把长上下文缓存放 SSD。作者的 M5 Max 数据：Qwen4-35B 4bit 在 64K 预填充 880.9 tok/s，原版 2,254.9；1M 上下文省约 25 GB | 只接 mlx-lm，Qwen4 只支持单请求，不能接现用引擎；128K 以内估算最多省约 3.2 GB |
