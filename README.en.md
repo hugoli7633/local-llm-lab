@@ -31,6 +31,8 @@ See [Current setup](docs/config.en.md).
 
 | Date | Report | Conclusion |
 |---|---|---|
+| 2027-01-01 | [MiniMax H3 video generation](reports/2027-01-01-minimax-h3-video.en.md) | 8–9 minutes per 5-second shot with the adapter; also two Chinese narration models |
+| 2027-01-01 | [Pi with and without Oppi](reports/2027-01-01-oppi-vs-pi.en.md) | No clear winner, not adopted |
 | 2027-01-01 | [EnvDraft and three new drafts](reports/2027-01-01-envdraft-dflash2-drafts.en.md) | The tuned draft makes edits and tool calls about 9–23% faster; now live |
 | 2026-12-29 | [Splash 1.9.3: main model and NemoChonk](reports/2026-12-29-splash-193.en.md) | NemoChonk is much faster, the main model's speed is unchanged; both now use it |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.en.md) | Same speed as the main model, refuses some requests, not adopted |

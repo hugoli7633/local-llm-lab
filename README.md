@@ -31,6 +31,8 @@
 
 | 日期 | 报告 | 一句话结论 |
 |---|---|---|
+| 2027-01-01 | [MiniMax H3 视频生成](reports/2027-01-01-minimax-h3-video.md) | 加速后 5 秒镜头 8–9 分钟；另测两个中文旁白模型 |
+| 2027-01-01 | [Pi 装不装 Oppi](reports/2027-01-01-oppi-vs-pi.md) | 分不出高下，不采用 |
 | 2027-01-01 | [EnvDraft 和三个新草稿](reports/2027-01-01-envdraft-dflash2-drafts.md) | 微调草稿让编辑和工具调用快约 9–23%，已上线 |
 | 2026-12-29 | [Splash 1.9.3：主模型和 NemoChonk](reports/2026-12-29-splash-193.md) | NemoChonk 明显更快，主模型速度不变；都已换用 |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.md) | 与主模型速度相同，会拒答，不替换 |

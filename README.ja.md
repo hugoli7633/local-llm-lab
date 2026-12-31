@@ -31,6 +31,8 @@ Apple M5 Max（ユニファイドメモリ 128 GB）一台でローカル LLM �
 
 | 日付 | レポート | 結論 |
 |---|---|---|
+| 2027-01-01 | [MiniMax H3 の動画生成](reports/2027-01-01-minimax-h3-video.ja.md) | アダプター使用で 5 秒カットが 8–9 分。中国語ナレーションモデル二種も測定 |
+| 2027-01-01 | [Pi に Oppi を入れるべきか](reports/2027-01-01-oppi-vs-pi.ja.md) | 優劣つかず、不採用 |
 | 2027-01-01 | [EnvDraft と新しいドラフト三種](reports/2027-01-01-envdraft-dflash2-drafts.ja.md) | 調整済みドラフトで編集とツール呼び出しが約 9–23% 高速。本番に採用済み |
 | 2026-12-29 | [Splash 1.9.3：メインモデルと NemoChonk](reports/2026-12-29-splash-193.ja.md) | NemoChonk は大幅に高速、メインモデルの速度は同じ。どちらも移行済み |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.ja.md) | 速度はメインと同等、一部を拒否、不採用 |
