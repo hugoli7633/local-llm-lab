@@ -8,6 +8,7 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-31 | New DFlash2 drafts for Qwen4-35B-A3B: dari-ai Agent and KyokoTanaami Universal | 0.79 GB each, same configuration as the current draft. The Agent version claims, in accepted tokens per round: agent turns 5.58 (original 3.41), tool calls 5.25 (3.20), code 4.44 (4.39); an agent loop on M5 Pro takes 9.4 ms per token against 10.6 ms. Universal claims another 10–12% | Only the draft changes, not the main weights; no M5 Max data and not verified on uncensored weights |
 | 2026-12-30 | FlashCUA-Qwen3.5-4B MLX 4-bit | 3.2 GB; author reports about 320 ms per step on M5 Max, 24/24 on button grounding, 21/24 on desktop actions (9/24 before fine-tuning), 5/7 on a live website | Small model built for computer use that turns a screenshot straight into a click; its action format is its own and needs an adapter |
 | 2026-12-30 | NemoChonk-Nano 95B Unbound GSQ-RCO | IQ3_XXS 37.0 GB, IQ3_S 40.0 GB; claims 2/50 refusals on XSTest; IQ3_XXS on Splash 1.9.3 runs at 92 tok/s on M4 Max and 85 on M3 Max (about 12K input) | Uncensored alternative to the standby model on the same engine; no M5 Max data |
 | 2026-12-28 | Agent-Venus-35BA3B MLX 6-bit | 48.7 GB; claims 83.1 on OSWorld-Verified against 61.2 for the base Qwen4-35B | Suits computer use and agent work, not uncensored; no speed data, estimate: same speed as the main model |
@@ -17,8 +18,9 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-31 | oMLX 0.8.10.dev2 | M5 Max, Qwen4-35B oQ4e: decode at 4K context 168 → 186 tok/s, at 1M context 85 → 111, prefill at 1M 3,238 → 3,987 (release notes) | Development build; waiting for the stable release |
+| 2026-12-31 | LLaDA3.0-Air-Preview | 124B-A5.5B with vision and built-in block-diffusion drafting; claims 73.03 on Terminal-Bench 2.1 | Original weights and SGLang only; waiting for quantized builds and a Mac engine |
 | 2026-12-30 | MiniCPM-o 5.5 | 35B-A3B that sees, listens, speaks and calls tools at the same time; Q4_K_M 21.2 GB, Q8_0 36.9 GB | Released on 2026-12-28; needs the separate llama.cpp-omni, and there is no Mac speed data |
-| 2026-12-28 | oMLX 0.8.10.dev1 | M5 Max: Qwen4-35B with 4 concurrent requests 226 → 279 tok/s, 32K prefill 5,297 → 5,519 (release notes) | Development build; waiting for the stable release |
 | 2026-12-27 | Tess-4.5-Qwen4-35B-A3B | Coding-agent fine-tune; claims 128/150 on BenchLocal against 123 for the base, with 30% fewer tokens; 110 tok/s on code with M4 Max | Not uncensored, and no MLX 6-bit build yet |
 | 2026-12-24 | NemoChonk-Nano 95B Uncensored oQ4e Vision | 58.5 GB; 131–154 tok/s on M5 Ultra | Uncensored standby alternative with vision; no M5 Max data |
 | 2026-12-20 | Nemotron-Labs-Cascade-3-30B-A3B | M5 Max: oQ6e 128, oQ4e 140, 4bit 184 tok/s; 16.6–24.4 GB | A memory-saving alternative; no faster than the main model, no vision |
@@ -37,6 +39,7 @@ Models and engines reviewed but **not tested on this machine**. Numbers come fro
 
 | Date | Model | External data | Assessment |
 |---|---|---|---|
+| 2026-12-31 | Qwen4-35B-A3B Uncensored Lockstep MLX 8-bit | 61.7 GB; claims 175.4 tok/s on code and 145 in chat with oMLX on M5 Max; about 35% fewer thinking tokens | 13 GB larger than the current build, and its claimed speed is lower |
 | 2026-12-30 | Strata 0.2.45 + NemoChonk-Nano 95B | M5 Max: IQ2_S at 8K reads 1,829 and writes 136 tok/s (release notes); adds image input on Mac | Splash 1.9.3 runs the larger IQ3_S here at 163–166 tok/s on code with 5,132 prefill, so there is no reason to go back |
 | 2026-12-30 | Unsloth Dynamic v3.5 Qwen4-35B-A3B UD-Q4_K_XL | 36.6 GB; claims 10–20% less reasoning; 387 tok/s on code and 9,526 prefill at 32K with Splash 1.9.3 on a 64 GB M5 Max | Slightly faster than the main model, but lower precision and not uncensored; the 6-bit UD-Q6_K_XL was not updated |
 | 2026-12-28 | HKV (HorizonKV) 0.5.4 | Keeps long-context cache on SSD. Author's M5 Max data: Qwen4-35B 4bit prefill at 64K is 880.9 tok/s against 2,254.9 for stock; saves about 25 GB at 1M context | Works only with mlx-lm, one request at a time for Qwen4, and cannot attach to the current engine; estimate: saves at most about 3.2 GB within 128K |
