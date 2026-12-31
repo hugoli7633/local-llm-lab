@@ -8,7 +8,6 @@
 
 | 日期 | 模型 | 外部数据 | 判断 |
 |---|---|---|---|
-| 2026-12-31 | Qwen4-35B-A3B 的新 DFlash2 草稿：dari-ai Agent 版、KyokoTanaami Universal 版 | 各 0.79 GB，配置与现用草稿相同。Agent 版自报每轮接受 token 数：代理 5.58（原版 3.41），工具调用 5.25（3.20），代码 4.44（4.39）；M5 Pro 代理循环每 token 9.4 ms，原版 10.6 ms。Universal 版自报再高约 10–12% | 只换草稿，不换主模型权重；没有 M5 Max 数据，也没有在去审查权重上验证 |
 | 2026-12-30 | FlashCUA-Qwen3.5-4B MLX 4 位 | 3.2 GB；M5 Max 自报每步约 320 ms，按钮定位 24/24，桌面操作 21/24（微调前 9/24），网页实测 5/7 | 电脑操控专用小模型，看截图直接输出点击；动作格式是自有的，需要适配 |
 | 2026-12-30 | NemoChonk-Nano 95B Unbound GSQ-RCO | IQ3_XXS 37.0 GB、IQ3_S 40.0 GB；自报 XSTest 拒答 2/50；IQ3_XXS 在 Splash 1.9.3 上 M4 Max 92、M3 Max 85 tok/s（约 12K 输入） | 备用模型的去审查替代，引擎不用换；没有 M5 Max 数据 |
 | 2026-12-28 | Agent-Venus-35BA3B MLX 6 位 | 48.7 GB；自报 OSWorld-Verified 83.1，原版 Qwen4-35B 61.2 | 适合电脑操控和代理任务，非去审查；没有测速，估算与主模型同速 |

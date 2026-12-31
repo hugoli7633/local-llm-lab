@@ -11,6 +11,7 @@ Only models that actually ran on this machine. Speed is generation tok/s, with r
 | Qwen4 35B-A3B (Huihui, uncensored) | oQ6e, oMLX 0.8.9 + DFlash2 | 115–248 | 5,815–6,098 | 32–37 GB wired | 15/20 | Kept for rollback |
 | Same | oQ6e, Splash 1.9.2 + DFlash2 | 132–486 | 8,981–9,147 | about 32–41 GB more | 16/20 | Kept for rollback |
 | Same | oQ6e, Splash 1.9.3 + DFlash2 | 123–475 | 8,933–8,943 | about 30 GB more | 46/60 | **Main model** |
+| Same | oQ6e, Splash 1.9.3 + EnvDraft tuned draft | 130–620 | 8,459 | Similar | Not tested | Tested, undecided |
 | Same | oQ6e, oMLX 0.8.5 + MTP | 111–193 | 5,388–5,403 | Similar | 16/20 | Kept for rollback |
 | Same | Q8_K_XL, llama.cpp | 45–70 | 1,984–2,034 | 44 GB wired | Not tested | Deleted |
 | Qwen4 35B-A3B (official) | GSQ-RCO Q4_K_S, patched Strata 0.2.37 | 104–231 | 3,063–3,147 | About 33 GB extra | 8/10 | Deleted |
