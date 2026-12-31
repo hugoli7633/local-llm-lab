@@ -2,7 +2,7 @@
 
 # Current setup
 
-As of 2026-12-29.
+As of 2027-01-01.
 
 ## Hardware
 
@@ -27,7 +27,7 @@ Client ──► Auth proxy ──► Inference engine (local only)
 |---|---|
 | Weights | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | Size | 48.7 GB: n-gram table 17.9, language model 29.2, vision 0.9, MTP 0.7 |
-| Draft model | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2), same as with oMLX |
+| Draft model | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2) with the tuning delta from [EnvDraft](https://github.com/mizorewww/envdraft) v1.0.0, see the [report](../reports/2027-01-01-envdraft-dflash2-drafts.en.md); the original is kept |
 | Context | 131,072 tokens |
 | Concurrency | Up to 4 requests |
 | Memory limit | 44 GB (`--max-memory`); wired memory rises only about 32 GB on load, less than the weight size |
@@ -76,3 +76,4 @@ Normally off. Check free memory before starting one.
 | 2026-12-28 | Changed the engine to Splash 1.9.2; same weights and draft; turned on the SSD prompt cache |
 | 2026-12-29 | Moved the SSD prompt cache from the unencrypted external disk to the encrypted internal disk, and removed the old caches from the external disk (about 102 GB) |
 | 2026-12-29 | Upgraded the main model's engine to Splash 1.9.3; same weights and draft; `--activations bf16` was on briefly and reverted the same day, as prefill was about 15% slower with no measured benefit; moved the standby NemoChonk from Strata to Splash 1.9.3. Both old versions are kept |
+| 2027-01-01 | Replaced the draft model with the EnvDraft tuned version; edits and tool calls are about 9–23% faster; same engine and main weights, old draft kept |

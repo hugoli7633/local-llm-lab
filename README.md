@@ -11,7 +11,7 @@
 | 项目 | 现用 |
 |---|---|
 | 主模型 | Huihui-Qwen4-35B-A3B-abliterated，oQ6e 量化（48.7 GB，MLX） |
-| 引擎 | Splash 1.9.3 + DFlash2 草稿模型 |
+| 引擎 | Splash 1.9.3 + DFlash2 草稿模型（EnvDraft 微调版） |
 | 生成速度 | 代码 325、JSON 317、数学 363、中文短文 129 tok/s |
 | 预填充 | 约 8,930 tok/s（31K token 输入） |
 | 内存 | wired 约 34–46 GB（随缓存增长，上限 44 GB 加系统占用） |
@@ -31,7 +31,7 @@
 
 | 日期 | 报告 | 一句话结论 |
 |---|---|---|
-| 2027-01-01 | [EnvDraft 和三个新草稿](reports/2027-01-01-envdraft-dflash2-drafts.md) | 微调草稿让编辑和工具调用快约 9–23%，建议换用，尚未上线 |
+| 2027-01-01 | [EnvDraft 和三个新草稿](reports/2027-01-01-envdraft-dflash2-drafts.md) | 微调草稿让编辑和工具调用快约 9–23%，已上线 |
 | 2026-12-29 | [Splash 1.9.3：主模型和 NemoChonk](reports/2026-12-29-splash-193.md) | NemoChonk 明显更快，主模型速度不变；都已换用 |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.md) | 与主模型速度相同，会拒答，不替换 |
 | 2026-12-28 | [Splash 1.9.2 跑主模型](reports/2026-12-28-splash-192-qwen4.md) | 代码快 60%，已上线 |

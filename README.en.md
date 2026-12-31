@@ -11,7 +11,7 @@ Last updated: 2027-01-01
 | Item | In use |
 |---|---|
 | Main model | Huihui-Qwen4-35B-A3B-abliterated, oQ6e quantization (48.7 GB, MLX) |
-| Engine | Splash 1.9.3 + DFlash2 draft model |
+| Engine | Splash 1.9.3 + DFlash2 draft model (EnvDraft tuned) |
 | Generation speed | Code 325, JSON 317, math 363, short Chinese prose 129 tok/s |
 | Prefill | About 8,930 tok/s (31K-token input) |
 | Memory | About 34–46 GB wired (grows with caches; 44 GB limit plus system use) |
@@ -31,7 +31,7 @@ See [Current setup](docs/config.en.md).
 
 | Date | Report | Conclusion |
 |---|---|---|
-| 2027-01-01 | [EnvDraft and three new drafts](reports/2027-01-01-envdraft-dflash2-drafts.en.md) | The tuned draft makes edits and tool calls about 9–23% faster; recommended, not live yet |
+| 2027-01-01 | [EnvDraft and three new drafts](reports/2027-01-01-envdraft-dflash2-drafts.en.md) | The tuned draft makes edits and tool calls about 9–23% faster; now live |
 | 2026-12-29 | [Splash 1.9.3: main model and NemoChonk](reports/2026-12-29-splash-193.en.md) | NemoChonk is much faster, the main model's speed is unchanged; both now use it |
 | 2026-12-29 | [Unsloth Qwen4 GGUF](reports/2026-12-29-unsloth-qwen4-gguf.en.md) | Same speed as the main model, refuses some requests, not adopted |
 | 2026-12-28 | [Main model on Splash 1.9.2](reports/2026-12-28-splash-192-qwen4.en.md) | 60% faster on code, now live |
