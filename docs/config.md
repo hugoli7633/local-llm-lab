@@ -2,7 +2,7 @@
 
 # 当前配置
 
-截至 2026-12-29。
+截至 2027-01-01。
 
 ## 硬件
 
@@ -26,7 +26,7 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 |---|---|
 | 权重 | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | 大小 | 48.7 GB，其中 n-gram 表 17.9、语言模型 29.2、视觉 0.9、MTP 0.7 |
-| 草稿模型 | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)，与 oMLX 时期相同 |
+| 草稿模型 | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2) 加 [EnvDraft](https://github.com/mizorewww/envdraft) v1.0.0 的微调增量，见 [报告](../reports/2027-01-01-envdraft-dflash2-drafts.md)；原版保留 |
 | 上下文 | 131,072 token |
 | 并发 | 最多 4 个请求 |
 | 内存上限 | 44 GB（`--max-memory`）；加载后 wired 只多约 32 GB，小于权重大小 |
@@ -75,3 +75,4 @@ Mac Studio，Apple M5 Max（18 核 CPU、40 核 GPU），128 GB 统一内存，m
 | 2026-12-28 | 引擎换成 Splash 1.9.2，权重和草稿不变；开启 SSD 提示词缓存 |
 | 2026-12-29 | SSD 提示词缓存从未加密的外置盘移到加密的内置盘，并清掉外置盘上的旧缓存（约 102 GB） |
 | 2026-12-29 | 主模型引擎升级到 Splash 1.9.3，权重和草稿不变；曾短暂打开 `--activations bf16`，因预填充慢约 15% 且没测出好处，当天改回默认精度；备用的 NemoChonk 从 Strata 换到 Splash 1.9.3。旧版都保留 |
+| 2027-01-01 | 草稿模型换成 EnvDraft 微调版，编辑和工具调用快约 9–23%；引擎和主模型权重不变，旧草稿保留 |

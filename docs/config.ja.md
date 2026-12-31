@@ -2,7 +2,7 @@
 
 # 現在の構成
 
-2026-12-29 時点。
+2027-01-01 時点。
 
 ## ハードウェア
 
@@ -26,7 +26,7 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 |---|---|
 | 重み | [mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp](https://huggingface.co/mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ6e-mtp) |
 | サイズ | 48.7 GB（n-gram テーブル 17.9、言語モデル 29.2、視覚 0.9、MTP 0.7） |
-| ドラフトモデル | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)、oMLX のときと同じ |
+| ドラフトモデル | [incoai/Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2) に [EnvDraft](https://github.com/mizorewww/envdraft) v1.0.0 の調整差分を適用（[レポート](../reports/2027-01-01-envdraft-dflash2-drafts.ja.md)）。元の版も保持 |
 | コンテキスト | 131,072 トークン |
 | 同時処理 | 最大 4 リクエスト |
 | メモリ上限 | 44 GB（`--max-memory`）。読み込み後の wired の増加は約 32 GB で、重みのサイズより小さい |
@@ -75,3 +75,4 @@ Mac Studio、Apple M5 Max（18 コア CPU、40 コア GPU）、ユニファイ�
 | 2026-12-28 | エンジンを Splash 1.9.2 に変更、重みとドラフトは同じ。SSD プロンプトキャッシュを有効化 |
 | 2026-12-29 | SSD プロンプトキャッシュを暗号化なしの外付けディスクから暗号化済みの内蔵ディスクへ移し、外付けディスクの古いキャッシュ（約 102 GB）を削除 |
 | 2026-12-29 | メインモデルのエンジンを Splash 1.9.3 に更新、重みとドラフトは同じ。`--activations bf16` を一時有効にしたが、プリフィルが約 15% 遅く効果も測れなかったため、同日中に既定の精度へ戻した。予備の NemoChonk は Strata から Splash 1.9.3 へ移行。旧版はどちらも保持 |
+| 2027-01-01 | ドラフトモデルを EnvDraft 調整版に変更。編集とツール呼び出しが約 9–23% 高速。エンジンとメインの重みは同じ、旧ドラフトは保持 |
