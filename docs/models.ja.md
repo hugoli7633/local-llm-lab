@@ -48,3 +48,13 @@
 | Demucs（htdemucs） | ボーカル分離 | 未測定 |
 
 [レポート](../reports/2026-12-20-speech-models-memory.ja.md)を参照してください。
+
+## 動画生成とナレーション
+
+| モデル | 用途 | メモリ実測 | 現状 |
+|---|---|---|---|
+| MiniMax H3 8bit | 音声付き動画 | Turbo 6 ステップ、5 秒 1536×640：約 40 GB | 必要時に起動 |
+| Qwen3-TTS 1.7B VoiceDesign | 中国語ナレーション | 約 7.7 GB | 必要時に起動 |
+| Kokoro-82M v1.1-zh | 中国語ナレーション | 約 2.6 GB | 必要時に起動 |
+
+[レポート](../reports/2027-01-01-minimax-h3-video.ja.md)を参照してください。

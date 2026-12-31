@@ -48,3 +48,13 @@
 | Demucs（htdemucs） | 人声分离 | 未测 |
 
 见 [报告](../reports/2026-12-20-speech-models-memory.md)。
+
+## 视频生成与旁白
+
+| 模型 | 用途 | 内存实测 | 现状 |
+|---|---|---|---|
+| MiniMax H3 8bit | 视频加声音 | Turbo 6 步，5 秒 1536×640：约 40 GB | 按需启动 |
+| Qwen3-TTS 1.7B VoiceDesign | 中文旁白 | 约 7.7 GB | 按需启动 |
+| Kokoro-82M v1.1-zh | 中文旁白 | 约 2.6 GB | 按需启动 |
+
+见 [报告](../reports/2027-01-01-minimax-h3-video.md)。

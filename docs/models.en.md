@@ -48,3 +48,13 @@ See the [report](../reports/2026-12-24-computer-use-models.en.md).
 | Demucs (htdemucs) | Vocal separation | Not measured |
 
 See the [report](../reports/2026-12-20-speech-models-memory.en.md).
+
+## Video generation and narration
+
+| Model | Use | Measured memory | Status |
+|---|---|---|---|
+| MiniMax H3 8bit | Video with sound | Turbo 6 steps, 5 s at 1536×640: about 40 GB | On demand |
+| Qwen3-TTS 1.7B VoiceDesign | Chinese narration | about 7.7 GB | On demand |
+| Kokoro-82M v1.1-zh | Chinese narration | about 2.6 GB | On demand |
+
+See the [report](../reports/2027-01-01-minimax-h3-video.en.md).
